@@ -1,0 +1,17 @@
+rules_version = '2';
+
+// Single-user lock: only the owner's verified Google account can read or write anything.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == "boodesign12@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    match /{collection}/{docId} {
+      allow read, write: if isOwner()
+        && collection in ["daily", "ibadah", "monthly", "finance", "book", "wishlist", "task"];
+    }
+  }
+}

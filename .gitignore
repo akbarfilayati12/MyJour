@@ -1,0 +1,25 @@
+# Personal source data: never commit
+data/
+*.xlsx
+*.xls
+*.csv
+backups/
+
+# Node / build
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+.firebase/
+firebase-debug.log
+ui-debug.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
