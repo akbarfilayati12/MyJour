@@ -27,3 +27,6 @@ Thumbs.db
 # test coverage reports (generated)
 coverage/
 .ui-check/
+
+# local design reference (third-party image, not part of the app)
+referensi.jpg
