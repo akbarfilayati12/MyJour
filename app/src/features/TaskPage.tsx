@@ -11,12 +11,12 @@ const PRIORITY_RANK: Record<Row["priority"], number> = { low: 1, medium: 2, high
 const overdue = (r: Row) => r.status !== "done" && r.due !== "" && r.due < today();
 
 const columns: Column<Row>[] = [
-  { key: "title", label: "Task", value: (r) => r.title, primary: true, render: (r) => <span className={r.status === "done" ? "text-slate-400 line-through" : ""}>{r.title}</span> },
+  { key: "title", label: "Task", value: (r) => r.title, primary: true, render: (r) => <span className={r.status === "done" ? "text-muted line-through" : ""}>{r.title}</span> },
   {
     key: "due",
     label: "Due",
     value: (r) => r.due,
-    render: (r) => (r.due ? <span className={overdue(r) ? "font-medium text-red-600" : ""}>{fmtDate(r.due)}{overdue(r) ? " · overdue" : ""}</span> : "–"),
+    render: (r) => (r.due ? <span className={overdue(r) ? "font-medium text-neg" : ""}>{fmtDate(r.due)}{overdue(r) ? " · overdue" : ""}</span> : "–"),
   },
   { key: "priority", label: "Priority", value: (r) => PRIORITY_RANK[r.priority], render: (r) => <Badge tone={PRIORITY_TONE[r.priority]}>{r.priority}</Badge> },
   { key: "status", label: "Status", value: (r) => r.status, render: (r) => <Badge tone={STATUS_TONE[r.status]}>{r.status}</Badge> },

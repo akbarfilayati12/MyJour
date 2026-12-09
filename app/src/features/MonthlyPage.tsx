@@ -15,11 +15,11 @@ const columns: Column<Row>[] = [
     value: (r) => (filled(r).length ? filled(r).filter((t) => t.done).length / filled(r).length : -1),
     render: (r) => {
       const f = filled(r);
-      if (!f.length) return <span className="text-slate-400">No targets</span>;
+      if (!f.length) return <span className="text-muted">No targets</span>;
       const done = f.filter((t) => t.done).length;
       return (
         <div className="w-40 max-w-full space-y-1">
-          <span className="text-xs text-slate-600">
+          <span className="text-xs text-fg-soft">
             {done}/{f.length} done
           </span>
           <Progress value={done / f.length} />

@@ -103,11 +103,11 @@ describe("Modal", () => {
 describe("small display components", () => {
   it("Badge renders its text", () => {
     render(<Badge tone="green">Done</Badge>);
-    expect(screen.getByText("Done")).toHaveClass("bg-emerald-100");
+    expect(screen.getByText("Done")).toHaveClass("bg-accent/15");
   });
   it("Badge defaults to the slate tone", () => {
     render(<Badge>Plain</Badge>);
-    expect(screen.getByText("Plain")).toHaveClass("bg-slate-100");
+    expect(screen.getByText("Plain")).toHaveClass("bg-white/10");
   });
   it("EmptyState shows text and an optional action", () => {
     render(<EmptyState text="Nothing" action={<button>Go</button>} />);
@@ -134,6 +134,6 @@ describe("small display components", () => {
   });
   it("Progress supports tones", () => {
     render(<Progress value={0.2} tone="rose" />);
-    expect(screen.getByRole("progressbar").firstChild).toHaveClass("bg-rose-500");
+    expect(screen.getByRole("progressbar").firstChild).toHaveClass("bg-neg");
   });
 });

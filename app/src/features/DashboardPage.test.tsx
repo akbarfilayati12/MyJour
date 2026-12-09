@@ -156,7 +156,7 @@ describe("period controls", () => {
   it("shows a negative net in the danger colour", async () => {
     seed("finance", [{ id: "x", date: t, type: "outcome", amount: 100, platform: "", category: "c", note: "" }]);
     await renderPage(<DashboardPage />);
-    expect(screen.getByText("Net (income − outcome)").nextElementSibling).toHaveClass("text-rose-700");
+    expect(screen.getByText("Net (income − outcome)").nextElementSibling).toHaveClass("text-neg");
   });
 
   it("copes with unparseable or odd stored data without crashing the page", async () => {

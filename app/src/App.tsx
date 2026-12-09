@@ -22,7 +22,7 @@ function Gate() {
   return (
     <Layout>
       {error && (
-        <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <p role="alert" className="mb-4 rounded-2xl bg-neg/10 p-3 text-sm text-neg">
           Could not sync data: {error}
         </p>
       )}

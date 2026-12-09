@@ -182,28 +182,28 @@ export function DataList<T>({
         </div>
       </div>
 
-      <p className="text-xs text-slate-500" aria-live="polite">
+      <p className="text-xs text-muted" aria-live="polite">
         {visible.length === rows.length
           ? `${rows.length} ${rows.length === 1 ? "item" : "items"}`
           : `${visible.length} of ${rows.length} ${rows.length === 1 ? "item" : "items"}`}
       </p>
 
       {visible.length === 0 ? (
-        <div className="card px-4 py-10 text-center text-sm text-slate-500">
+        <div className="card px-4 py-12 text-center text-sm text-muted">
           {rows.length === 0 ? emptyText : "No items match your search or filters."}
         </div>
       ) : (
         <>
           {/* Desktop table */}
-          <div className="card hidden overflow-x-auto md:block">
+          <div className="card hidden overflow-hidden overflow-x-auto md:block">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="border-b border-line bg-white/5 text-xs uppercase tracking-wide text-muted">
                 <tr>
                   {columns.map((c) => (
                     <th key={c.key} scope="col" className={cx("px-3 py-2.5 font-medium", c.align === "right" && "text-right")} aria-sort={sort.key === c.key ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}>
-                      <button type="button" className="inline-flex items-center gap-1 hover:text-slate-900" onClick={() => toggleSort(c.key)}>
+                      <button type="button" className="inline-flex items-center gap-1 hover:text-fg" onClick={() => toggleSort(c.key)}>
                         {c.label}
-                        <span aria-hidden className={sort.key === c.key ? "text-teal-700" : "text-slate-300"}>
+                        <span aria-hidden className={sort.key === c.key ? "text-accent" : "text-faint"}>
                           {sort.key === c.key ? (sort.dir === "asc" ? "▲" : "▼") : "↕"}
                         </span>
                       </button>
@@ -212,9 +212,9 @@ export function DataList<T>({
                   {hasActions && <th className="px-3 py-2.5" />}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line">
                 {shown.map((row) => (
-                  <tr key={rowKey(row)} className="align-top hover:bg-slate-50">
+                  <tr key={rowKey(row)} className="align-top hover:bg-white/5">
                     {columns.map((c) => (
                       <td key={c.key} className={cx("px-3 py-2.5", c.align === "right" && "text-right tabular-nums")}>
                         {c.render ? c.render(row) : String(c.value(row))}
@@ -230,19 +230,19 @@ export function DataList<T>({
           {/* Mobile cards */}
           <ul className="space-y-2 md:hidden">
             {shown.map((row) => (
-              <li key={rowKey(row)} className="card p-3">
-                <div className="font-medium text-slate-900">{primary.render ? primary.render(row) : String(primary.value(row))}</div>
+              <li key={rowKey(row)} className="card p-4">
+                <div className="font-medium text-fg">{primary.render ? primary.render(row) : String(primary.value(row))}</div>
                 <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
                   {columns
                     .filter((c) => c !== primary && !c.desktopOnly)
                     .map((c) => (
                       <div key={c.key} className="contents">
-                        <dt className="text-slate-500">{c.label}</dt>
-                        <dd className="min-w-0 break-words text-slate-800">{c.render ? c.render(row) : String(c.value(row)) || "–"}</dd>
+                        <dt className="text-muted">{c.label}</dt>
+                        <dd className="min-w-0 break-words text-fg">{c.render ? c.render(row) : String(c.value(row)) || "–"}</dd>
                       </div>
                     ))}
                 </dl>
-                {hasActions && <div className="mt-2.5 border-t border-slate-100 pt-2.5">{actionsFor(row)}</div>}
+                {hasActions && <div className="mt-2.5 border-t border-line pt-2.5">{actionsFor(row)}</div>}
               </li>
             ))}
           </ul>

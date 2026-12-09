@@ -32,15 +32,15 @@ export function SettingsPage() {
         <section className="card space-y-2 p-4">
           <h2 className="font-semibold">Storage</h2>
           {auth.mode === "local" ? (
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-fg-soft">
               <b>Local mode.</b> Your data is stored only in this browser on this device, and is not shared between your phone and laptop. To sync across devices, configure Firebase (see README) and redeploy.
             </p>
           ) : (
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-fg-soft">
               <b>Synced with Firebase.</b> Signed in as <span className="font-medium">{auth.email}</span>. Data is cached on this device and works offline.
             </p>
           )}
-          <p className="text-sm text-slate-500">{total} records stored.</p>
+          <p className="text-sm text-muted">{total} records stored.</p>
           {auth.mode === "firebase" && (
             <button type="button" className="btn btn-ghost" onClick={() => auth.signOut()}>
               Sign out
@@ -50,7 +50,7 @@ export function SettingsPage() {
 
         <section className="card space-y-3 p-4">
           <h2 className="font-semibold">Backup</h2>
-          <p className="text-sm text-slate-600">Download a full backup regularly. It is the only copy outside the cloud.</p>
+          <p className="text-sm text-fg-soft">Download a full backup regularly. It is the only copy outside the cloud.</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn btn-primary" onClick={() => download(backupFileName(), JSON.stringify(exportBackup(), null, 2), "application/json")}>
               Download backup (JSON)
@@ -60,9 +60,9 @@ export function SettingsPage() {
             </button>
             <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" aria-label="Backup file" onChange={(e) => e.target.files?.[0] && onImport(e.target.files[0])} />
           </div>
-          <p className="text-xs text-slate-500">Restoring merges into existing data; records with the same id are overwritten.</p>
+          <p className="text-xs text-muted">Restoring merges into existing data; records with the same id are overwritten.</p>
           {message && (
-            <p role={message.kind === "error" ? "alert" : "status"} className={message.kind === "error" ? "text-sm text-red-600" : "text-sm text-emerald-700"}>
+            <p role={message.kind === "error" ? "alert" : "status"} className={message.kind === "error" ? "text-sm text-neg" : "text-sm text-pos"}>
               {message.text}
             </p>
           )}
@@ -80,9 +80,9 @@ export function SettingsPage() {
         </section>
 
         {clearAll && (
-          <section className="card space-y-2 border-red-200 p-4 lg:col-span-2">
-            <h2 className="font-semibold text-red-700">Danger zone</h2>
-            <p className="text-sm text-slate-600">Erase all data stored in this browser. Download a backup first.</p>
+          <section className="card space-y-2 border-neg/40 p-4 lg:col-span-2">
+            <h2 className="font-semibold text-neg">Danger zone</h2>
+            <p className="text-sm text-fg-soft">Erase all data stored in this browser. Download a backup first.</p>
             <button
               type="button"
               className="btn btn-danger"

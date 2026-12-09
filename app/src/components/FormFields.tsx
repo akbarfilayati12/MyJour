@@ -96,8 +96,8 @@ export function FieldInput({ field, value, onChange, error, suggestions = [], di
     case "checkbox":
       return (
         <label className="flex min-h-10 cursor-pointer items-center gap-2.5 text-sm">
-          <input type="checkbox" className="h-5 w-5 accent-teal-700" checked={Boolean(value)} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
-          <span className="font-medium text-slate-700">{field.label}</span>
+          <input type="checkbox" className="h-5 w-5 accent-accent" checked={Boolean(value)} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
+          <span className="font-medium text-fg-soft">{field.label}</span>
         </label>
       );
     case "rating": {
@@ -111,13 +111,13 @@ export function FieldInput({ field, value, onChange, error, suggestions = [], di
               role="radio"
               aria-checked={n === i}
               aria-label={`${i} star${i > 1 ? "s" : ""}`}
-              className={cx("h-10 w-10 rounded-lg text-2xl leading-none", i <= n ? "text-amber-500" : "text-slate-300", "hover:bg-slate-100")}
+              className={cx("h-10 w-10 rounded-full text-2xl leading-none", i <= n ? "text-warn" : "text-faint", "hover:bg-white/5")}
               onClick={() => onChange(n === i ? 0 : i)}
             >
               ★
             </button>
           ))}
-          <span className="ml-1 text-xs text-slate-500">{n ? `${n}/5` : "Not rated"}</span>
+          <span className="ml-1 text-xs text-muted">{n ? `${n}/5` : "Not rated"}</span>
         </div>
       );
       break;
@@ -129,7 +129,7 @@ export function FieldInput({ field, value, onChange, error, suggestions = [], di
         <div className="space-y-2">
           {list.map((t, i) => (
             <div key={i} className="flex items-center gap-2">
-              <input type="checkbox" className="h-5 w-5 shrink-0 accent-teal-700" checked={t.done} aria-label={`Target ${i + 1} done`} onChange={(e) => set(i, { done: e.target.checked })} />
+              <input type="checkbox" className="h-5 w-5 shrink-0 accent-accent" checked={t.done} aria-label={`Target ${i + 1} done`} onChange={(e) => set(i, { done: e.target.checked })} />
               <input className="input" value={t.text} placeholder={`Target ${i + 1}`} aria-label={`Target ${i + 1}`} onChange={(e) => set(i, { text: e.target.value })} />
               <button type="button" className="btn btn-ghost min-h-10 px-2.5" aria-label={`Remove target ${i + 1}`} onClick={() => onChange(list.filter((_, j) => j !== i))}>
                 ✕
@@ -150,7 +150,7 @@ export function FieldInput({ field, value, onChange, error, suggestions = [], di
         <div className="space-y-2">
           {TIME_SLOTS.map((label, i) => (
             <div key={label} className="grid grid-cols-[5.5rem_1fr] items-center gap-2 md:grid-cols-[6rem_9rem_1fr]">
-              <span className="text-xs font-medium text-slate-500">{label}</span>
+              <span className="text-xs font-medium text-muted">{label}</span>
               <select className="input" aria-label={`${field.label} ${label} pillar`} value={list[i]?.pillar ?? ""} onChange={(e) => set(i, { pillar: e.target.value as Slot["pillar"] })}>
                 <option value="">Pillar…</option>
                 {PILLARS.map((p) => (
@@ -174,14 +174,14 @@ export function FieldInput({ field, value, onChange, error, suggestions = [], di
   const Wrapper = isGroup ? "div" : "label";
   return (
     <Wrapper htmlFor={isGroup ? undefined : uid} className="block space-y-1">
-      <span className="text-sm font-medium text-slate-700">
+      <span className="text-sm font-medium text-fg-soft">
         {field.label}
-        {field.required && <span className="text-red-600"> *</span>}
+        {field.required && <span className="text-neg"> *</span>}
       </span>
       {control}
-      {field.hint && !error && <span className="block text-xs text-slate-500">{field.hint}</span>}
+      {field.hint && !error && <span className="block text-xs text-muted">{field.hint}</span>}
       {error && (
-        <span id={errId} role="alert" className="block text-xs text-red-600">
+        <span id={errId} role="alert" className="block text-xs text-neg">
           {error}
         </span>
       )}

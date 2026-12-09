@@ -174,7 +174,7 @@ export function EntityPage<K extends CollectionName>(p: Props<K>) {
                 </div>
               ))}
             {(failure || errors._) && (
-              <p role="alert" className="text-sm text-red-600 md:col-span-2">
+              <p role="alert" className="text-sm text-neg md:col-span-2">
                 {failure ?? errors._}
               </p>
             )}

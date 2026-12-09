@@ -49,7 +49,7 @@ export function FinancePage() {
       label: "Amount",
       align: "right",
       value: (r) => r.amount,
-      render: (r) => <span className={r.type === "income" ? "text-emerald-700" : r.type === "saving" ? "text-sky-700" : "text-slate-900"}>{fmtMoney(r.amount)}</span>,
+      render: (r) => <span className={r.type === "income" ? "text-pos" : r.type === "saving" ? "text-info" : "text-fg"}>{fmtMoney(r.amount)}</span>,
     },
   ];
 
@@ -91,10 +91,10 @@ export function FinancePage() {
         const sum = (t: Row["type"]) => v.filter((r) => r.type === t).reduce((s, r) => s + r.amount, 0);
         return (
           <div className="flex flex-wrap gap-x-6 gap-y-1">
-            <span>Income: <b className="text-emerald-700">{fmtMoney(sum("income"))}</b></span>
+            <span>Income: <b className="text-pos">{fmtMoney(sum("income"))}</b></span>
             <span>Outcome: <b>{fmtMoney(sum("outcome"))}</b></span>
-            <span>Saving: <b className="text-sky-700">{fmtMoney(sum("saving"))}</b></span>
-            <span className="text-slate-500">across {v.length} shown entries</span>
+            <span>Saving: <b className="text-info">{fmtMoney(sum("saving"))}</b></span>
+            <span className="text-muted">across {v.length} shown entries</span>
           </div>
         );
       }}

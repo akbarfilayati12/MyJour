@@ -17,7 +17,7 @@ const columns: Column<Row>[] = [
     primary: true,
     render: (r) => (
       <span>
-        {fmtDate(r.date)} <span className="text-slate-500">· {fmtWeekday(r.date)}</span>
+        {fmtDate(r.date)} <span className="text-muted">· {fmtWeekday(r.date)}</span>
       </span>
     ),
   },
@@ -29,7 +29,7 @@ const columns: Column<Row>[] = [
     render: (r) => {
       const filled = doneSlots(r).length;
       const prod = r.real.filter((s) => s.pillar === "Productive").length;
-      return filled ? <Badge tone={prod >= 3 ? "green" : prod ? "amber" : "slate"}>{`${prod}/${filled}`}</Badge> : <span className="text-slate-400">–</span>;
+      return filled ? <Badge tone={prod >= 3 ? "green" : prod ? "amber" : "slate"}>{`${prod}/${filled}`}</Badge> : <span className="text-muted">–</span>;
     },
   },
   { key: "reality", label: "Reality", value: (r) => doneSlots(r).map((s) => s.activity).join(" "), render: (r) => excerpt(doneSlots(r).map((s) => s.activity.trim()).filter(Boolean).join(" · ")) || "–", desktopOnly: true },

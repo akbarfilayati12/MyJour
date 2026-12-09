@@ -12,7 +12,7 @@ const columns: Column<Row>[] = [
   { key: "title", label: "Title", value: (r) => r.title, primary: true },
   { key: "author", label: "Author", value: (r) => r.author },
   { key: "status", label: "Status", value: (r) => r.status, render: (r) => <Badge tone={r.status === "Finished" ? "green" : "blue"}>{r.status}</Badge> },
-  { key: "rating", label: "Rating", value: (r) => r.rating, render: (r) => <span className="text-amber-500" aria-label={`${r.rating} of 5`}>{stars(r.rating)}</span> },
+  { key: "rating", label: "Rating", value: (r) => r.rating, render: (r) => <span className="text-warn" aria-label={`${r.rating} of 5`}>{stars(r.rating)}</span> },
   { key: "pages", label: "Pages", align: "right", value: (r) => r.pages ?? "", render: (r) => (r.pages ? fmtNum(r.pages) : "–") },
   { key: "genre", label: "Genre", value: (r) => r.genre },
   { key: "source", label: "Source", value: (r) => r.source, desktopOnly: true },

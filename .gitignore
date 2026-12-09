@@ -26,3 +26,4 @@ Thumbs.db
 
 # test coverage reports (generated)
 coverage/
+.ui-check/
