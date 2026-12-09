@@ -4,6 +4,8 @@ A personal journal web app for one user: **Dashboard** (built from every tab), *
 
 Stack: Vite + React + TypeScript + Tailwind, Recharts, Zod. Storage: browser (local mode) or Firebase (Firestore + Google sign-in) for sync. Everything fits in the free tiers.
 
+Keeping it running (backups, updates, releases, troubleshooting): see [MAINTENANCE.md](MAINTENANCE.md).
+
 ## Run locally
 
 ```bash
@@ -38,6 +40,24 @@ With no Firebase config the app runs in **local mode**: no login, data stays in 
 
 ## Deploy (free)
 
+### GitHub Pages (what this repo uses)
+
+`.github/workflows/deploy.yml` publishes the app on every push to `master`: it runs the tests, then `npm run build`, then publishes `app/dist`. If a test fails, nothing is published and the live site stays as it was.
+
+One-time setup:
+
+1. Repository **Settings → Pages → Source: GitHub Actions**.
+2. Push to `master`, or run the workflow from the **Actions** tab. The site appears at `https://<user>.github.io/<repo>/`.
+
+Good to know:
+
+- Pages on a free GitHub account needs a **public** repository. Making the repo private takes the site down.
+- Without Firebase settings the site runs in local mode (data stays in each visitor's browser). To turn on login and sync, finish the Firebase steps above, then add these as repository **Variables** (Settings → Secrets and variables → Actions → **Variables**; the web config is not a secret): `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID` and `VITE_ALLOWED_EMAIL`. Then run the workflow again. `VITE_ALLOWED_EMAIL` is required: if it is empty, nobody can sign in. Add `<user>.github.io` to the Firebase Authorized domains (step 7).
+- The workflow does not publish `firestore.rules`. Paste them in the Firebase console (Firestore → Rules → Publish) or run `firebase deploy --only firestore:rules`.
+- After a deploy, the first visit may still show the previous version until the service worker updates. Reload once.
+
+### Firebase Hosting (alternative)
+
 ```bash
 npm install -g firebase-tools
 firebase login
@@ -46,7 +66,7 @@ npm run build
 firebase deploy --only hosting,firestore:rules
 ```
 
-Alternative: any static host works (GitHub Pages, Cloudflare Pages). The build uses relative paths and hash routing, so sub-paths are fine. Remember to authorise that domain in step 7.
+Any other static host (for example Cloudflare Pages) works too: the build uses relative paths and hash routing, so sub-paths are fine. Remember to authorise that domain in step 7.
 
 ## Backups
 
@@ -55,7 +75,7 @@ Alternative: any static host works (GitHub Pages, Cloudflare Pages). The build u
 ## Privacy
 
 - Do not commit personal data: `data/`, `*.xlsx`, `*.csv`, `.env*` are in `.gitignore`.
-- `firestore.rules` contains your email address. If you publish this repo, make it private or replace the address with a placeholder.
+- `firestore.rules` and `.env.example` contain the owner's email address (the rules need it to lock the database). It is not a credential, but anyone can read it if the repo is public. If that matters, replace it with a placeholder in the repo and publish the real rules from the console, or make the repo private (which disables GitHub Pages on a free account).
 
 ## Free-tier notes
 
