@@ -29,9 +29,15 @@ export function addMonths(key: string, n: number): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
 }
 
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Formats an ISO date as "05 Mar 2026". Anything that is not a real ISO date is shown as-is. */
 export function fmtDate(iso: string): string {
   if (!iso) return "–";
-  return parseISO(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  if (!ISO_DATE.test(iso)) return iso;
+  const d = parseISO(iso);
+  if (toISO(d) !== iso) return iso; // e.g. 2026-02-30 would silently roll over to 2 Mar
+  return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 }
 export function fmtWeekday(iso: string): string {
   return parseISO(iso).toLocaleDateString("en-US", { weekday: "long" });

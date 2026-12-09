@@ -72,10 +72,11 @@ export function financeByMonth(items: Entity<"finance">[], year: number) {
 // ---------------- ibadah / habits ----------------
 export function ibadahSummary(items: Entity<"ibadah">[], p: Period, todayIso: string) {
   const done = items.filter((i) => i.done);
+  // "All time" starts at the first record of any kind; with no records at all, no days have elapsed.
   let start = p.from;
-  if (p.isAll) start = done.reduce((min, i) => (i.date < min ? i.date : min), todayIso);
+  if (p.isAll) start = items.reduce((min, i) => (i.date < min ? i.date : min), todayIso);
   const end = p.to < todayIso ? p.to : todayIso;
-  const days = end >= start ? daysBetween(start, end) + 1 : 0;
+  const days = end >= start && !(p.isAll && items.length === 0) ? daysBetween(start, end) + 1 : 0;
 
   const counts = new Map<string, number>();
   const seen = new Set<string>();

@@ -33,5 +33,15 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
+    setupFiles: ["./src/test/setup.ts"],
+    coverage: {
+      provider: "v8",
+      // List every source file, even ones no test imports, so untested code counts against the total.
+      include: ["src/**/*.{ts,tsx}"],
+      // main.tsx only mounts <App/> into #root; src/test holds test helpers.
+      exclude: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/main.tsx", "src/vite-env.d.ts"],
+      reporter: ["text", "json-summary"],
+      reportsDirectory: "coverage",
+    },
   },
 });
